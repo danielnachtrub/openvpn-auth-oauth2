@@ -435,6 +435,19 @@ func (c *Config) flagSetOAuth2(flagSet *flag.FlagSet) {
 			"The expression must evaluate to a boolean value. "+
 			"Example: openVPNUserCommonName == oauth2TokenClaims.preferred_username",
 	)
+	flagSet.DurationVar(
+		&c.OAuth2.Validate.IssuedAtMaxAge,
+		"oauth2.validate.issued-at-max-age",
+		lookupEnvOrDefault("oauth2.validate.issued-at-max-age", c.OAuth2.Validate.IssuedAtMaxAge),
+		"Maximum age of the ID token issued-at (iat) claim accepted by the OIDC verifier.",
+	)
+	flagSet.DurationVar(
+		&c.OAuth2.Validate.IssuedAtOffset,
+		"oauth2.validate.issued-at-offset",
+		lookupEnvOrDefault("oauth2.validate.issued-at-offset", c.OAuth2.Validate.IssuedAtOffset),
+		"Clock skew tolerance for the ID token issued-at (iat) claim. "+
+			"Allows iat to be slightly in the future relative to the local clock.",
+	)
 	flagSet.TextVar(
 		&c.OAuth2.Scopes,
 		"oauth2.scopes",

@@ -6,7 +6,6 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
-	"time"
 
 	"github.com/google/cel-go/cel"
 	"github.com/google/cel-go/ext"
@@ -196,8 +195,8 @@ func (c *Client) getRelyingPartyOptions(httpClient *http.Client) []rp.Option {
 	verifierOpts := make([]rp.VerifierOption, 0, 4)
 	verifierOpts = append(
 		verifierOpts,
-		rp.WithIssuedAtMaxAge(30*time.Minute),
-		rp.WithIssuedAtOffset(5*time.Second),
+		rp.WithIssuedAtMaxAge(c.conf.OAuth2.Validate.IssuedAtMaxAge),
+		rp.WithIssuedAtOffset(c.conf.OAuth2.Validate.IssuedAtOffset),
 	)
 
 	if c.conf.OAuth2.Validate.Acr != nil {

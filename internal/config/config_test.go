@@ -265,6 +265,8 @@ http:
 						Issuer:                  false,
 						Groups:                  []string{"test", "test2"},
 						Roles:                   []string{"test", "test2"},
+						IssuedAtMaxAge:          30 * time.Minute,
+						IssuedAtOffset:          5 * time.Second,
 					},
 				},
 			},

@@ -114,6 +114,10 @@ Usage of openvpn-auth-oauth2:
     	oauth2 required user groups. If multiple groups are configured, the user needs to be least in one group. Comma separated list. Example: group1,group2,group3 (env: CONFIG_OAUTH2_VALIDATE_GROUPS)
   --oauth2.validate.ipaddr
     	validate client ipaddr between VPN and OIDC token (env: CONFIG_OAUTH2_VALIDATE_IPADDR)
+  --oauth2.validate.issued-at-max-age duration
+    	Maximum age of the ID token issued-at (iat) claim accepted by the OIDC verifier. (env: CONFIG_OAUTH2_VALIDATE_ISSUED__AT__MAX__AGE) (default 30m0s)
+  --oauth2.validate.issued-at-offset duration
+    	Clock skew tolerance for the ID token issued-at (iat) claim. Allows iat to be slightly in the future relative to the local clock. (env: CONFIG_OAUTH2_VALIDATE_ISSUED__AT__OFFSET) (default 5s)
   --oauth2.validate.issuer
     	validate issuer from OIDC discovery (env: CONFIG_OAUTH2_VALIDATE_ISSUER) (default true)
   --oauth2.validate.roles value

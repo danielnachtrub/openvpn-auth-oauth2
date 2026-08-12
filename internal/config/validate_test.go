@@ -36,6 +36,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 			},
 			"http.secret is required",
@@ -64,6 +68,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 			},
 			"http.baseurl is required",
@@ -78,6 +86,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
@@ -109,6 +121,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 			},
 			"openvpn.addr is required",
@@ -123,6 +139,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
@@ -140,6 +160,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
@@ -157,6 +181,10 @@ func TestValidate(t *testing.T) {
 				OAuth2: config.OAuth2{
 					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
 					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "quic", Host: "127.0.0.1:9000"}},
@@ -201,6 +229,10 @@ func TestValidate(t *testing.T) {
 					Endpoints: config.OAuth2Endpoints{
 						Discovery: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
 					},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
@@ -227,6 +259,10 @@ func TestValidate(t *testing.T) {
 					},
 					OpenVPNUsernameClaim: testsuite.SubjectClaim,
 					OpenVPNUsernameCEL:   "{{ index . 0 }}",
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
 				},
 				OpenVPN: config.OpenVPN{
 					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
@@ -260,6 +296,48 @@ func TestValidate(t *testing.T) {
 				},
 			},
 			"oauth2.userinfo: cannot be used if oauth2.endpoint.auth and oauth2.endpoint.token is set",
+		},
+		{
+			config.Config{
+				HTTP: config.HTTP{
+					BaseURL:  types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Secret:   testsuite.Secret,
+					Template: config.Defaults.HTTP.Template,
+				},
+				OAuth2: config.OAuth2{
+					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
+					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: 0,
+						IssuedAtOffset: config.Defaults.OAuth2.Validate.IssuedAtOffset,
+					},
+				},
+				OpenVPN: config.OpenVPN{
+					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
+				},
+			},
+			"oauth2.validate.issued-at-max-age must be greater than 0",
+		},
+		{
+			config.Config{
+				HTTP: config.HTTP{
+					BaseURL:  types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Secret:   testsuite.Secret,
+					Template: config.Defaults.HTTP.Template,
+				},
+				OAuth2: config.OAuth2{
+					Client: config.OAuth2Client{ID: "ID", Secret: testsuite.Secret},
+					Issuer: types.URL{URL: &url.URL{Scheme: "http", Host: "localhost"}},
+					Validate: config.OAuth2Validate{
+						IssuedAtMaxAge: config.Defaults.OAuth2.Validate.IssuedAtMaxAge,
+						IssuedAtOffset: 0,
+					},
+				},
+				OpenVPN: config.OpenVPN{
+					Addr: types.URL{URL: &url.URL{Scheme: "tcp", Host: "127.0.0.1:9000"}},
+				},
+			},
+			"oauth2.validate.issued-at-offset must be greater than 0",
 		},
 	} {
 		t.Run(tc.err, func(t *testing.T) {

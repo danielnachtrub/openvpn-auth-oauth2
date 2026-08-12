@@ -139,6 +139,14 @@ func validateOAuth2Config(conf Config) error {
 		}
 	}
 
+	if conf.OAuth2.Validate.IssuedAtMaxAge <= 0 {
+		return errors.New("oauth2.validate.issued-at-max-age must be greater than 0")
+	}
+
+	if conf.OAuth2.Validate.IssuedAtOffset <= 0 {
+		return errors.New("oauth2.validate.issued-at-offset must be greater than 0")
+	}
+
 	return nil
 }
 

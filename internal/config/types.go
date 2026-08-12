@@ -139,6 +139,8 @@ type OAuth2Validate struct {
 	Acr                     types.StringSlice `json:"acr"                        yaml:"acr"`
 	Groups                  types.StringSlice `json:"groups"                     yaml:"groups"`
 	Roles                   types.StringSlice `json:"roles"                      yaml:"roles"`
+	IssuedAtMaxAge          time.Duration     `json:"issued-at-max-age"          yaml:"issued-at-max-age"`
+	IssuedAtOffset          time.Duration     `json:"issued-at-offset"           yaml:"issued-at-offset"`
 	IPAddr                  bool              `json:"ipaddr"                     yaml:"ipaddr"`
 	Issuer                  bool              `json:"issuer"                     yaml:"issuer"`
 	CommonNameCaseSensitive bool              `json:"common-name-case-sensitive" yaml:"common-name-case-sensitive"`
